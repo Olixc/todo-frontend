@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App - Modern Dashboard</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="user-profile">
+            <div class="avatar">👤</div>
+            <div class="user-info">
+              <h3>Your Workspace</h3>
+              <p>Productivity Hub</p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="sidebar-nav">
+          <div class="nav-section">
+            <h4>General</h4>
+            <ul class="nav-list">
+              <li class="nav-item active">
+                <span class="nav-icon">📋</span>
+                <span class="nav-text">Todo</span>
+              </li>
+              <li class="nav-item">
+                <span class="nav-icon">📥</span>
+                <span class="nav-text">Inbox</span>
+              </li>
+              <li class="nav-item">
+                <span class="nav-icon">📅</span>
+                <span class="nav-text">Calendar</span>
+              </li>
+              <li class="nav-item">
+                <span class="nav-icon">🗑️</span>
+                <span class="nav-text">Trash</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="nav-section">
+            <h4>Task Progress</h4>
+            <div class="progress-items">
+              <div class="progress-item">
+                <div class="progress-circle">
+                  <div class="progress-fill" style="--progress: 75%"></div>
+                </div>
+                <span>Development</span>
+              </div>
+              <div class="progress-item">
+                <div class="progress-circle">
+                  <div class="progress-fill" style="--progress: 60%"></div>
+                </div>
+                <span>Design</span>
+              </div>
+              <div class="progress-item">
+                <div class="progress-circle">
+                  <div class="progress-fill" style="--progress: 40%"></div>
+                </div>
+                <span>Planning</span>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="upgrade-card">
+            <h4>Upgrade Now!</h4>
+            <p>View benefits you can explore, feel the pro features!</p>
+            <button class="upgrade-btn">Upgrade</button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Header -->
+        <header class="main-header">
+          <div class="header-left">
+            <h1>Todo</h1>
+            <p class="date">Today, 27 September</p>
+          </div>
+          <div class="header-right">
+            <div class="view-tabs">
+              <button class="view-tab active">List</button>
+              <button class="view-tab">Board</button>
+              <button class="view-tab">Timeline</button>
+              <button class="view-tab">Calendar</button>
+            </div>
+            <button class="new-task-btn" id="new-task-btn">
+              <span>+</span> New Task
+            </button>
+          </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="total-todos">0</div>
+            <div class="stat-label">Total Tasks</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="completed-todos">0</div>
+            <div class="stat-label">Completed</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="pending-todos">0</div>
+            <div class="stat-label">Pending</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="completion-rate">0%</div>
+            <div class="stat-label">Progress</div>
+          </div>
+        </div>
+
+        <!-- Filters and Search -->
+        <div class="controls">
+          <div class="filter-buttons">
+            <button id="show-all" class="filter-btn active">All</button>
+            <button id="show-pending" class="filter-btn">Pending</button>
+            <button id="show-completed" class="filter-btn">Completed</button>
+          </div>
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Search tasks..."
+            />
+          </div>
+        </div>
+
+        <!-- Todo List -->
+        <div class="todo-list-container">
+          <div id="todos-container">
+            <p class="loading">Loading todos...</p>
+          </div>
+        </div>
+      </main>
+
+      <!-- Task Details Panel -->
+      <div class="task-details-backdrop" id="task-details-backdrop"></div>
+      <aside class="task-details" id="task-details">
+        <div class="details-header">
+          <h3>Task Details</h3>
+          <button class="close-details" id="close-details">×</button>
+        </div>
+        <div class="details-content" id="details-content">
+          <div class="empty-state">
+            <div class="empty-icon">📝</div>
+            <p>Select a task to view details</p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Add Todo Modal -->
+      <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+          <div class="modal-header">
+            <h2>Add New Task</h2>
+            <button class="close-modal" id="close-modal">×</button>
+          </div>
+          <form id="todo-form" class="modal-form">
+            <div class="form-group">
+              <label for="todo-title">Task Title</label>
+              <input
+                type="text"
+                id="todo-title"
+                placeholder="Enter task title..."
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="todo-description">Description</label>
+              <textarea
+                id="todo-description"
+                placeholder="Enter task description (optional)"
+                rows="3"
+              ></textarea>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" id="cancel-add">
+                Cancel
+              </button>
+              <button type="submit" class="submit-btn">Add Task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Delete Confirmation Modal -->
+      <div class="modal-overlay" id="delete-modal-overlay">
+        <div class="modal delete-modal">
+          <div class="modal-header">
+            <div class="delete-icon">🗑️</div>
+            <h2>Delete Task</h2>
+            <button class="close-modal" id="close-delete-modal">×</button>
+          </div>
+          <div class="modal-content">
+            <p>Are you sure you want to delete this task?</p>
+            <div class="task-preview" id="delete-task-preview">
+              <!-- Task preview will be inserted here -->
+            </div>
+            <p class="warning-text">This action cannot be undone.</p>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="cancel-btn" id="cancel-delete">
+              Cancel
+            </button>
+            <button
+              type="button"
+              class="delete-confirm-btn"
+              id="confirm-delete"
+            >
+              Delete Task
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
