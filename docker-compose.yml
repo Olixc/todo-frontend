@@ -1,0 +1,14 @@
+services:
+  todo-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: todo-frontend
+    ports:
+      - "80:80"
+    networks:
+      - todo-api_todo-network
+
+networks:
+  todo-api_todo-network:
+    external: true

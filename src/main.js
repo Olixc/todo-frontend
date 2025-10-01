@@ -2,7 +2,8 @@
 import "./style.css";
 
 // API Configuration
-const API_BASE_URL = "http://localhost:8080/api/v1";
+// Use relative URL - Nginx will proxy /api/ requests to backend
+const API_BASE_URL = "/api/v1";
 
 // DOM Elements
 const todoForm = document.getElementById("todo-form");
@@ -17,6 +18,7 @@ const closeModal = document.getElementById("close-modal");
 const cancelAdd = document.getElementById("cancel-add");
 const taskDetails = document.getElementById("task-details");
 const detailsContent = document.getElementById("details-content");
+const currentDateElement = document.getElementById("current-date");
 const closeDetails = document.getElementById("close-details");
 const taskDetailsBackdrop = document.getElementById("task-details-backdrop");
 
@@ -36,9 +38,34 @@ let todoToDelete = null;
 
 // Initialize the app
 document.addEventListener("DOMContentLoaded", () => {
+  updateCurrentDate();
   loadTodos();
   setupEventListeners();
+
+  // Update time every second
+  setInterval(updateCurrentDate, 1000);
 });
+
+// Update current date and time
+function updateCurrentDate() {
+  const now = new Date();
+  const dateOptions = {
+    weekday: "long",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  };
+  const timeOptions = {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  };
+
+  const formattedDate = now.toLocaleDateString("en-US", dateOptions);
+  const formattedTime = now.toLocaleTimeString("en-US", timeOptions);
+  currentDateElement.textContent = `Today, ${formattedDate} - ${formattedTime}`;
+}
 
 // Event Listeners
 function setupEventListeners() {
